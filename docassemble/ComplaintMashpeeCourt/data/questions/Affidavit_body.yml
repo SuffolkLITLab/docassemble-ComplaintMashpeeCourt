@@ -23,16 +23,16 @@ fields:
 ---
 id: fee waiver basis
 question: |
-  Why are you asking the court to waive fees?
+  Why do you need help with court fees?
 subquestion: |
-  The Tribal Court affidavit asks you to choose one basis. Bring proof of all household income.
-  [Read the court’s income guidelines](https://mashpeewampanoagtribe-nsn.gov/s/WAIVER-OF-COURT-FEES.pdf).
+  Choose one reason. Bring papers that show all the money your household gets.
+  [Read the court’s income limits](https://mashpeewampanoagtribe-nsn.gov/s/WAIVER-OF-COURT-FEES.pdf).
 fields:
   - Reason: waiver_basis
     choices:
-      - I receive one or more public benefits listed on the form: assistance
-      - I want to report my pay and household income: income
-      - I received the court guidelines and my income falls below them: guidelines
+      - I get one or more of the benefits listed below: assistance
+      - I want to list my pay and the other money my household gets: income
+      - I got the court’s income limits, and my income is below them: guidelines
   - Benefits you receive: benefits
     datatype: checkboxes
     choices:
@@ -46,19 +46,19 @@ fields:
     show if:
       variable: waiver_basis
       is: assistance
-  - Your annual take-home pay from all jobs: personal_income
+  - Your pay for one year from all jobs, after taxes and other amounts taken out: personal_income
     datatype: currency
     min: 0
     show if:
       variable: waiver_basis
       is: income
-  - People living full time in your household, including you: household_count
+  - How many people live in your home full time, including you?: household_count
     datatype: integer
     min: 1
     show if:
       variable: waiver_basis
       is: income
-  - Other annual household income, such as rent from boarders: other_income
+  - Other money your household gets in a year, such as rent from someone who lives with you: other_income
     datatype: currency
     min: 0
     show if:
@@ -69,13 +69,13 @@ id: acknowledge guidelines
 question: |
   Can you make the statement on the court form?
 subquestion: |
-  You must have received the court's fee-waiver guidelines for this year. Your income must fall below the guidelines. Ask the clerk for the current guidelines if you are unsure.
+  Did you get a copy of the court’s income limits for this year? Is your income below that limit? Choose Yes only if both answers are yes. You can ask the clerk for the limits.
 fields:
-  - I confirm both statements: guideline_confirmation
+  - Are both statements true?: guideline_confirmation
     datatype: yesnowide
 validation code: |
   if not guideline_confirmation:
-    validation_error("Use Back to choose another basis, or check the current guidelines with the clerk.")
+    validation_error("Use Back to choose a different reason. You can also ask the clerk for this year’s income limits.")
 ---
 attachment:
   name: Confidential affidavit of indigency

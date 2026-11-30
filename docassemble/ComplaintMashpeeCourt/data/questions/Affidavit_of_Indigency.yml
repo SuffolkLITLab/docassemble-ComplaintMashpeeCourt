@@ -7,13 +7,13 @@ metadata:
   title: Ask Mashpee Wampanoag Tribal Court to waive fees
   short title: Tribal Court fee waiver
   description: |
-    Make an Affidavit of Indigency and Request for Waiver of Fees and Costs to file with the Tribal Court.
+    Ask the Tribal Court for help with fees. You sign a form about your income called an Affidavit of Indigency.
   can_I_use_this_form: |
-    Use this to ask the Mashpee Wampanoag Tribal Court for help with its court fees and costs in a new or existing case.
+    Use this in Mashpee Wampanoag Tribal Court if you need help paying fees. It works for a new case or one you already have.
   before_you_start: |
-    Gather the parties’ names, the case number if assigned, and records of household income or public benefits.
+    Gather names, your case number if you have one, and proof of household income.
   when_you_are_finished: |
-    Check, print, sign and date your request. Give it and proof of household income to the Tribal Court clerk.
+    Check and print the form. Sign and date it. Give it to the Tribal Court clerk with proof of all household income.
   original_form: https://mashpeewampanoagtribe-nsn.gov/s/AFFIDAVIT-OF-INDIGENCY.pdf
   LIST_topics:
     - CO-07-06-00-00
@@ -55,17 +55,17 @@ id: existing case
 question: |
   What names are on the case papers?
 fields:
-  - Plaintiffs: plaintiff_caption
-  - Defendants: defendant_caption
-  - Case number, if assigned: case_number
+  - People who started the case (plaintiffs): plaintiff_caption
+  - People or groups they sued (defendants): defendant_caption
+  - Case number, if you have one: case_number
     required: False
 ---
 id: check waiver
 continue button field: checked_waiver
 question: |
-  Check your confidential affidavit
+  Check your private fee form
 subquestion: |
-  [Read your affidavit](${ waiver_document.pdf.url_for() }) and check the category you chose.
+  [Open your fee form](${ waiver_document.pdf.url_for() }) and check your reason for asking for help.
   ${ action_button_html(url_action('review_waiver'), label='Edit answers') }
 ---
 id: review waiver
@@ -85,15 +85,14 @@ review:
   - Edit: guideline_confirmation
     show if: waiver_basis == 'guidelines'
     button: |
-      Check the income guidelines
+      Check the court’s income limits
 ---
 id: download waiver
 event: waiver_download
 question: |
-  Print and sign your fee-waiver affidavit
+  Print and sign your fee form
 subquestion: |
-  [Download your confidential affidavit](${ waiver_document.pdf.url_for() }).
+  [Download your private fee form](${ waiver_document.pdf.url_for() }).
   [Download the filing steps](${ waiver_steps.pdf.url_for() }).
-  Sign and date the affidavit. Give it to the clerk with proof of all household income.
-  The judge decides which fees to waive. Keep a copy and check for notices from the court.
+  Sign and date the form. Bring it to the clerk with proof of all household income. Keep a copy. The judge decides which fees you must pay. Check your mail for the court’s reply.
   ${ action_button_html(url_action('review_waiver'), label='Edit answers') }

@@ -7,17 +7,13 @@ metadata:
   title: Prepare a Mashpee Wampanoag Tribal Court civil complaint
   short title: Tribal Court civil complaint
   description: |
-    Describe a civil claim, explain why the Mashpee Wampanoag Tribal Court can hear it,
-    and say what you want the court to do. You can also request a waiver of the filing fee.
+    Tell the Tribal Court what happened and what you want the judge to do. You can ask to file for free.
   can_I_use_this_form: |
-    Use this tool to prepare a civil complaint for this Tribal Court. If your claim
-    involves the Tribe, its immunity may limit whether it can be sued. Ask a lawyer if you are unsure.
+    Use this form if you plan to sue someone in Mashpee Wampanoag Tribal Court. Special rules can keep you from suing the Tribe or one of its offices. Ask a lawyer if you are unsure.
   before_you_start: |
-    Get the parties’ names and addresses and any applicable tribal ID numbers.
-    Gather dates and any Constitution or ordinance provisions supporting the court’s authority.
+    Gather names, addresses, Tribal ID numbers and dates. Find the Tribal law that lets this court hear your case.
   when_you_are_finished: |
-    Check, print and sign the papers. File them with the Tribal Court clerk.
-    Serve the summons and complaint and file proof of service. Keep financial proof for the clerk.
+    Sign the papers and file them with the clerk. Follow the steps to get copies to each person you sue and file proof. Give income records only to the clerk.
   original_form: https://mashpeewampanoagtribe-nsn.gov/s/CIVIL-COMPLAINT-PACKET-p5w9.pdf
   LIST_topics:
     - NA-00-00-00-00
@@ -68,14 +64,13 @@ continue button field: complaint_intro
 question: |
   Start a civil case in Mashpee Wampanoag Tribal Court
 subquestion: |
-  This tool prepares a written complaint. You can pay the filing fee or ask the court to waive it.
-  Before filing, check whether the Tribal Court can hear your claim. The Tribe has sovereign immunity,
-  which may limit lawsuits against the Tribe or a department.
+  A complaint starts a case. You can pay the fee or ask to file for free.
 
-  The defendants will receive the complaint. Is your address or other information unsafe to share?
-  Ask the clerk about your options before you enter it.
+  Check whether Tribal law lets this court hear your case. Special rules may keep you from suing the Tribe or its offices. Ask a lawyer if you are unsure.
 
-  Are you appealing a written decision from a tribal agency or committee? Attach a copy of its decision.
+  The people you sue will see your complaint. Ask the clerk for help if sharing your address is unsafe.
+
+  If you want the judge to review a Tribal office’s decision, attach a copy of its written decision.
   [Read the Tribal Court rules](https://mashpeewampanoagtribe-nsn.gov/law-and-policies).
 
   [Court packet](https://mashpeewampanoagtribe-nsn.gov/forms-and-fees) ·
@@ -84,47 +79,46 @@ subquestion: |
 id: other plaintiffs
 continue button field: party_info
 question: |
-  Who else is bringing this complaint?
+  Who else is starting this case with you?
 fields:
-  - Your Tribal ID, if applicable: tribal_id
+  - Your Tribal ID number, if you have one: tribal_id
     required: False
-  - Names of any other plaintiffs: additional_names
+  - Names of other people suing with you: additional_names
     input type: area
     hint: Put one full name on each line.
     required: False
-  - Addresses and Tribal IDs of the other plaintiffs, if any: additional_plaintiffs
+  - Their addresses and Tribal ID numbers, if they have them: additional_plaintiffs
     input type: area
     required: False
-    help: Give each person's full name, address, and Tribal ID if applicable. Leave this blank if you are the only plaintiff.
+    help: Skip this if you are filing alone.
 ---
 id: defendants
 question: |
-  Who is the complaint against?
+  Who are you suing?
 subquestion: |
-  Include each defendant's name and address. If you know their Tribal ID, you can include it.
+  The people or groups you sue are the defendants.
 fields:
-  - Names of all defendants, including any department: defendant_caption
-  - Defendant addresses and any applicable Tribal IDs: defendant_details
+  - Names of everyone you are suing, including any Tribal office: defendant_caption
+  - Their addresses and Tribal IDs, if known: defendant_details
     input type: area
-  - Is the action against the Mashpee Wampanoag Tribe?: is_against_mashpee
+  - Are you suing the Mashpee Wampanoag Tribe?: is_against_mashpee
     datatype: yesnoradio
-  - Name of department or other tribal body involved: department_name
+  - Name of the Tribal office, if any: department_name
     show if: is_against_mashpee
     required: False
 ---
 id: complaint facts
 question: |
-  What should the judge know about your claim?
+  Tell the judge about your case
 subquestion: |
-  Give events in order. For example, when did you receive the decision? Who made it?
-  Describe how it affected you and what you asked them to do.
+  Start with what happened first. Who did what? When? How did it hurt you? If you got a written decision, say who made it.
 fields:
   - What happened: summary_of_case
     input type: area
   - Why the Tribal Court can hear this case: case_jurisdiction
     input type: area
-    help: Name the relevant part of the Tribal Constitution or an ordinance. Attach the provision to the complaint when you file.
-  - What right or law do you think was violated?: law_violation
+    help: Name the part of the Tribal Constitution or a Tribal law that lets this court hear your case. File a copy with your complaint.
+  - What right or law do you think the other side broke?: law_violation
     input type: area
     help: Describe the right in your own words if you do not know the law’s name.
   - What you want the judge to order: relief_description
@@ -133,11 +127,11 @@ fields:
 ---
 id: request waiver
 question: |
-  Do you want to ask the Tribal Court to waive fees and costs?
+  Do you want to ask the court to let you file for free?
 subquestion: |
-  The [court fee schedule](https://mashpeewampanoagtribe-nsn.gov/forms-and-fees) lists $100 for a civil complaint.
-  The complaint packet lists a different fee. Confirm the amount with the clerk before you pay.
-  The court decides waiver requests. Only the court should receive your confidential financial papers.
+  The [court fee list](https://mashpeewampanoagtribe-nsn.gov/forms-and-fees) lists $100 for a civil complaint.
+  The court’s packet says $65. Call the clerk at 508-477-0208, ext. 205, before you pay.
+  The judge decides which fees you must pay. Give your private money records only to the clerk.
 fields:
   - no label: want_waiver
     datatype: yesnoradio
@@ -149,7 +143,7 @@ question: |
 subquestion: |
   [Open your complaint](${ complaint_document.pdf.url_for() }).
   % if want_waiver:
-  [Open your confidential fee-waiver affidavit](${ waiver_document.pdf.url_for() }).
+  [Open your private fee form](${ waiver_document.pdf.url_for() }).
   % endif
 
   ${ action_button_html(url_action('review_complaint'), label='Edit answers') }
@@ -164,24 +158,24 @@ review:
       Your name and contact details · ${ applicant_name }
   - Edit: party_info
     button: |
-      Tribal ID and other plaintiffs
+      Tribal ID and people suing with you
   - Edit: defendant_details
     button: |
-      Defendants · ${ defendant_details }
+      People or groups you are suing · ${ defendant_details }
   - Edit: summary_of_case
     button: |
-      Facts, court authority and requested relief
+      What happened, why this court can hear the case and what you want
   - Edit: want_waiver
     button: |
-      Request a fee waiver · ${ word("Yes") if want_waiver else word("No") }
+      Ask to file for free · ${ word("Yes") if want_waiver else word("No") }
   - Edit: waiver_basis
     show if: want_waiver
     button: |
-      Reason for a fee waiver
+      Why you want to file for free
   - Edit: guideline_confirmation
     show if: want_waiver and waiver_basis == 'guidelines'
     button: |
-      Check the income guidelines
+      Check the court’s income limits
 ---
 id: completed complaint
 event: complaint_download
@@ -190,14 +184,13 @@ question: |
 subquestion: |
   [Download the civil complaint](${ complaint_document.pdf.url_for() }).
   % if want_waiver:
-  [Download your confidential fee-waiver affidavit](${ waiver_document.pdf.url_for() }).
-  Keep this affidavit and proof of income separate from the papers you give the defendants.
+  [Download your private fee form](${ waiver_document.pdf.url_for() }).
+  Keep this form and proof of income apart from the copies for the people you sue.
   % endif
   [Download the filing and service steps](${ complaint_steps.pdf.url_for() }).
 
-  Print, check, sign, and date the papers. File with the clerk and get the summons.
-  Each defendant must receive the summons and complaint within 60 days after the clerk issues the summons.
-  A different ordinance can change this deadline. The person who serves the papers must file proof of service.
+  Each person suing must sign and date the complaint. Give the signed original to the clerk. Get the summons, the paper that tells the other side about the case.
+  Each person you sue must get both papers within 60 days after the clerk issues the summons. Tribal law can set a different deadline. Follow the filing steps. Whoever sends or delivers the copies must file proof with the court.
 
   ${ action_button_html(url_action('review_complaint'), label='Edit answers') }
 ---
