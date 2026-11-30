@@ -63,9 +63,9 @@ fields:
 id: check waiver
 continue button field: checked_waiver
 question: |
-  Check your confidential fee-waiver request
+  Check your confidential affidavit
 subquestion: |
-  [Read your request](${ waiver_document.pdf.url_for() }) and check the category you chose.
+  [Read your affidavit](${ waiver_document.pdf.url_for() }) and check the category you chose.
   ${ action_button_html(url_action('review_waiver'), label='Edit answers') }
 ---
 id: review waiver
@@ -90,10 +90,10 @@ review:
 id: download waiver
 event: waiver_download
 question: |
-  Print and sign the fee-waiver request
+  Print and sign your fee-waiver affidavit
 subquestion: |
-  [Download your confidential request](${ waiver_document.pdf.url_for() }).
+  [Download your confidential affidavit](${ waiver_document.pdf.url_for() }).
   [Download the filing steps](${ waiver_steps.pdf.url_for() }).
-  Sign and date the request. Deliver it and documentation for all household income to the clerk.
+  Sign and date the affidavit. Give it to the clerk with proof of all household income.
   The judge decides which fees to waive. Keep a copy and check for notices from the court.
   ${ action_button_html(url_action('review_waiver'), label='Edit answers') }

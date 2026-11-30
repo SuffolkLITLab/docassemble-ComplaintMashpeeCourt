@@ -88,11 +88,11 @@ question: |
 fields:
   - Your Tribal ID, if applicable: tribal_id
     required: False
-  - Names of any additional plaintiffs: additional_names
+  - Names of any other plaintiffs: additional_names
     input type: area
     hint: Put one full name on each line.
     required: False
-  - Addresses and Tribal IDs of additional plaintiffs, if any: additional_plaintiffs
+  - Addresses and Tribal IDs of the other plaintiffs, if any: additional_plaintiffs
     input type: area
     required: False
     help: Give each person's full name, address, and Tribal ID if applicable. Leave this blank if you are the only plaintiff.
@@ -123,13 +123,13 @@ fields:
     input type: area
   - Why the Tribal Court can hear this case: case_jurisdiction
     input type: area
-    help: Identify the relevant part of the Tribal Constitution or an ordinance. Attach the provision to the complaint when you file.
-  - What right or law do you believe was violated?: law_violation
+    help: Name the relevant part of the Tribal Constitution or an ordinance. Attach the provision to the complaint when you file.
+  - What right or law do you think was violated?: law_violation
     input type: area
     help: Describe the right in your own words if you do not know the law’s name.
   - What you want the judge to order: relief_description
     input type: area
-    help: If you are asking for money, give the approximate amount.
+    help: If you are asking for money, say about how much.
 ---
 id: request waiver
 question: |
@@ -149,7 +149,7 @@ question: |
 subquestion: |
   [Open your complaint](${ complaint_document.pdf.url_for() }).
   % if want_waiver:
-  [Open your confidential fee-waiver request](${ waiver_document.pdf.url_for() }).
+  [Open your confidential fee-waiver affidavit](${ waiver_document.pdf.url_for() }).
   % endif
 
   ${ action_button_html(url_action('review_complaint'), label='Edit answers') }
@@ -190,8 +190,8 @@ question: |
 subquestion: |
   [Download the civil complaint](${ complaint_document.pdf.url_for() }).
   % if want_waiver:
-  [Download your confidential fee-waiver request](${ waiver_document.pdf.url_for() }).
-  Keep this request and proof of income separate from the papers you give the defendants.
+  [Download your confidential fee-waiver affidavit](${ waiver_document.pdf.url_for() }).
+  Keep this affidavit and proof of income separate from the papers you give the defendants.
   % endif
   [Download the filing and service steps](${ complaint_steps.pdf.url_for() }).
 
