@@ -1,0 +1,121 @@
+---
+# Shared questions for the complaint and the stand-alone fee-waiver request.
+id: applicant
+question: |
+  What is your name and address?
+subquestion: |
+  Could sharing your address put you at risk? Ask the clerk about protecting it before you enter it.
+fields:
+  - Full name: applicant_name
+  - Full street address: contact_address
+    hint: Include your city, state and ZIP code.
+  - Mailing address, if different: mailing_address
+    required: False
+  - Phone number, if you have one: phone_number
+    required: False
+    show if:
+      code: complaint_mode
+  - Email address, if you have one: contact_email
+    datatype: email
+    required: False
+    show if:
+      code: complaint_mode
+---
+id: fee waiver basis
+question: |
+  Why do you need help with court fees?
+subquestion: |
+  Choose one reason. Bring papers that show all the money your household gets.
+  Use the income limit only if you have the court’s chart for this year. If you do not have it, you can still list your pay or select a benefit you get.
+fields:
+  - Reason: waiver_basis
+    choices:
+      - I get one or more of the benefits listed below: assistance
+      - I want to list my pay and the other money my household gets: income
+      - I got the court’s income limits, and my income is below them: guidelines
+  - Benefits you receive: benefits
+    datatype: checkboxes
+    choices:
+      - Transitional Aid to Families with Dependent Children (TAFDC): tafdc
+      - Emergency Aid to Elderly, Disabled and Children (EAEDC): eaedc
+      - Supplemental Security Income (SSI): ssi
+      - Medicaid (MassHealth): medicaid
+      - Massachusetts Veterans Benefits Programs: veterans
+    none of the above: False
+    minlength: 1
+    show if:
+      variable: waiver_basis
+      is: assistance
+  - Your pay for one year from all jobs, after taxes and other amounts taken out: personal_income
+    datatype: currency
+    min: 0
+    show if:
+      variable: waiver_basis
+      is: income
+  - How many people live in your home full time, including you?: household_count
+    datatype: integer
+    min: 1
+    show if:
+      variable: waiver_basis
+      is: income
+  - Other money your household gets in a year, such as rent from someone who lives with you: other_income
+    datatype: currency
+    min: 0
+    show if:
+      variable: waiver_basis
+      is: income
+---
+id: acknowledge guidelines
+question: |
+  Can you make the statement on the court form?
+subquestion: |
+  Did you get a copy of the court’s income limits for this year? Is your income below that limit? Choose Yes only if both answers are yes. You can ask the clerk for the limits.
+fields:
+  - Are both statements true?: guideline_confirmation
+    datatype: yesnowide
+validation code: |
+  if not guideline_confirmation:
+    validation_error("Use Back to choose a different reason. You can also ask the clerk for this year’s income limits.")
+---
+attachment:
+  name: Confidential affidavit of indigency
+  filename: mashpee-fee-waiver
+  variable name: waiver_document
+  pdf template file: fee_waiver.pdf
+  fields:
+    - plaintiff_caption: ${ plaintiff_caption }
+    - defendant_caption: ${ defendant_caption }
+    - case_number: ${ case_number }
+    - applicant_name: ${ applicant_name }
+    - contact_address: ${ contact_address }
+    - mailing_address: ${ mailing_address }
+    - public_assistance: ${ waiver_basis == "assistance" }
+    - tafdc: ${ waiver_basis == "assistance" and benefits["tafdc"] }
+    - eaedc: ${ waiver_basis == "assistance" and benefits["eaedc"] }
+    - ssi: ${ waiver_basis == "assistance" and benefits["ssi"] }
+    - medicaid: ${ waiver_basis == "assistance" and benefits["medicaid"] }
+    - veterans: ${ waiver_basis == "assistance" and benefits["veterans"] }
+    - personal_pay: ${ waiver_basis == "income" }
+    - personal_income: ${ currency(personal_income) if waiver_basis == "income" else "" }
+    - household_count: ${ household_count if waiver_basis == "income" else "" }
+    - other_income: ${ (currency(other_income) + " per year") if waiver_basis == "income" else "" }
+    - received_guidelines: ${ waiver_basis == "guidelines" and guideline_confirmation }
+---
+attachment:
+  name: Fee-waiver filing steps
+  filename: mashpee-fee-waiver-next-steps
+  variable name: waiver_steps
+  tagged pdf: True
+  docx template file: fee_waiver_next_steps.docx
+---
+features:
+  css: footer_links.css
+
+---
+attachment:
+  name: Private fee waiver reading copy
+  filename: fee-waiver-reading-copy
+  variable name: fee_waiver_reading_copy
+  docx template file: fee_waiver_reading_copy.docx
+  valid formats:
+    - docx

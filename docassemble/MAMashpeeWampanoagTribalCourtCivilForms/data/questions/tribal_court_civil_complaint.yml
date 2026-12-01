@@ -1,0 +1,217 @@
+---
+include:
+  - docassemble.AssemblyLine:assembly_line.yml
+  - fee_waiver_questions.yml
+---
+metadata:
+  title: Prepare a Mashpee Wampanoag Tribal Court civil complaint
+  short title: Tribal Court civil complaint
+  description: |
+    Start a civil case in Mashpee Wampanoag Tribal Court. Tell the judge what happened and what you want. You can also ask for help with the filing fee.
+  can_I_use_this_form: |
+    Use this form if you plan to sue someone in Mashpee Wampanoag Tribal Court. Special rules can keep you from suing the Tribe or one of its offices. Ask a lawyer if you are unsure.
+  before_you_start: |
+    Gather names, addresses, and dates. Have Tribal ID numbers handy if you know them. Find the Tribal law that lets this court hear your case.
+  when_you_are_finished: |
+    Sign the papers and file them with the clerk. Follow the steps to get copies to each person you sue and file proof. Give income records only to the clerk.
+  original_form: https://mashpeewampanoagtribe-nsn.gov/s/CIVIL-COMPLAINT-PACKET-p5w9.pdf
+  form_titles:
+    - Civil Complaint
+  LIST_topics:
+    - NA-00-00-00-00
+    - CO-07-13-00-00
+  tags:
+    - NA-00-00-00-00
+    - CO-07-13-00-00
+  authors:
+    - Ivette A Cuenod
+    - Christopher Emrich
+    - Michael Bergin
+  jurisdiction: NAM-US-US+MA
+  allowed_courts:
+    - Mashpee Wampanoag Tribal Court
+  languages:
+    - en
+  integrated_efiling: false
+  integrated_email_filing: false
+  maturity: testing
+  help_page_url: https://mashpeewampanoagtribe-nsn.gov/forms-and-fees
+  help_page_title: Tribal Court forms, fees, and guides
+  review_date: '2026-11-30'
+---
+reset:
+  - plaintiff_caption
+  - complaint_document
+  - complaint_steps
+  - waiver_document
+  - fee_waiver_reading_copy
+---
+mandatory: True
+code: |
+  complaint_mode = True
+  complaint_intro
+  applicant_name
+  party_info
+  defendant_details
+  summary_of_case
+  want_waiver
+  if want_waiver:
+    waiver_basis
+    if waiver_basis == "guidelines":
+      guideline_confirmation
+  checked_complaint
+  complaint_download
+---
+id: complaint scope
+continue button field: complaint_intro
+question: |
+  Start a civil case in Mashpee Wampanoag Tribal Court
+subquestion: |
+  A complaint starts a case. You can pay the fee or ask to file for free.
+
+  Check whether Tribal law lets this court hear your case. Special rules may keep you from suing the Tribe or its offices. Ask a lawyer if you are unsure.
+
+  The people you sue will see your complaint. Ask the clerk for help if sharing your address is unsafe.
+
+  If you want the judge to review a Tribal office’s decision, attach a copy of its written decision.
+  [Read the Tribal Court rules](https://mashpeewampanoagtribe-nsn.gov/law-and-policies).
+
+  [Court packet](https://mashpeewampanoagtribe-nsn.gov/forms-and-fees) ·
+  [Court guide to representing yourself](https://mashpeewampanoagtribe-nsn.gov/s/Pro-Se-Guide.pdf)
+---
+id: other plaintiffs
+continue button field: party_info
+question: |
+  Who else is starting this case with you?
+fields:
+  - Your Tribal ID number, if you have one: tribal_id
+    required: False
+  - Names of other people suing with you: additional_names
+    input type: area
+    hint: Put one full name on each line.
+    required: False
+  - Their addresses and Tribal ID numbers, if they have them: additional_plaintiffs
+    input type: area
+    required: False
+    help: Skip this if you are filing alone.
+---
+id: defendants
+question: |
+  Who are you suing?
+subquestion: |
+  The people or groups you sue are the defendants.
+fields:
+  - Names of everyone you are suing, including any Tribal office: defendant_caption
+  - Their addresses and Tribal IDs, if known: defendant_details
+    input type: area
+  - Are you suing the Mashpee Wampanoag Tribe?: is_against_mashpee
+    datatype: yesnoradio
+  - Name of the Tribal office, if any: department_name
+    show if: is_against_mashpee
+    required: False
+---
+id: complaint facts
+question: |
+  Tell the judge about your case
+subquestion: |
+  Start with what happened first. Who did what? When? How did it hurt you? If you got a written decision, say who made it.
+fields:
+  - What happened: summary_of_case
+    input type: area
+  - Why the Tribal Court can hear this case: case_jurisdiction
+    input type: area
+    help: Name the part of the Tribal Constitution or a Tribal law that lets this court hear your case. File a copy with your complaint.
+  - What right or law do you think the other side broke?: law_violation
+    input type: area
+    help: Describe the right in your own words if you do not know the law’s name.
+  - What you want the judge to order: relief_description
+    input type: area
+    help: If you are asking for money, say about how much.
+---
+id: request waiver
+question: |
+  Do you want to ask the court to let you file for free?
+subquestion: |
+  Pay the fee the clerk gives you when you file, or ask the judge to waive it. If you plan to mail a payment, call 508-477-0208, ext. 205, first. Check the amount and how to pay. [See the Tribal Court’s fees](https://mashpeewampanoagtribe-nsn.gov/forms-and-fees).
+  The judge decides which fees you must pay. Give your private money records only to the clerk.
+fields:
+  - no label: want_waiver
+    datatype: yesnoradio
+---
+id: check complaint
+continue button field: checked_complaint
+question: |
+  Check your papers before signing
+subquestion: |
+  [Open your complaint](${ complaint_document.pdf.url_for() }).
+  % if want_waiver:
+  [Open your private fee form](${ waiver_document.pdf.url_for() }).
+  % endif
+
+  ${ action_button_html(url_action('review_complaint'), label='Edit answers') }
+---
+event: review_complaint
+id: review complaint
+question: |
+  Review your answers
+review:
+  - Edit: applicant_name
+    button: |
+      Your name and contact details · ${ applicant_name }
+  - Edit: party_info
+    button: |
+      Tribal ID and people suing with you
+  - Edit: defendant_details
+    button: |
+      People or groups you are suing · ${ defendant_details }
+  - Edit: summary_of_case
+    button: |
+      What happened, why this court can hear the case and what you want
+  - Edit: want_waiver
+    button: |
+      Ask to file for free · ${ word("Yes") if want_waiver else word("No") }
+  - Edit: waiver_basis
+    show if: want_waiver
+    button: |
+      Why you want to file for free
+  - Edit: guideline_confirmation
+    show if: want_waiver and waiver_basis == 'guidelines'
+    button: |
+      Check the court’s income limits
+---
+id: completed complaint
+event: complaint_download
+question: |
+  Print and sign your complaint
+subquestion: |
+  [Download the civil complaint](${ complaint_document.pdf.url_for() }).
+  % if want_waiver:
+  [Download your private fee form](${ waiver_document.pdf.url_for() }). [Read your private fee answers in Word](${ fee_waiver_reading_copy.docx.url_for() }).
+  Keep this form and proof of income apart from the copies for the people you sue.
+  % endif
+  [Download the filing and service steps](${ complaint_steps.pdf.url_for() }).
+
+  Word files: [Civil complaint](${ complaint_document.docx.url_for() }) · [Filing steps](${ complaint_steps.docx.url_for() }).
+
+  Each person suing must sign and date the complaint. Give the signed original to the clerk. Get the summons, the paper that tells the other side about the case.
+  Each person you sue must get both papers within 60 days after the clerk issues the summons. Tribal law can set a different deadline. Follow the filing steps. Whoever sends or delivers the copies must file proof with the court.
+
+  ${ action_button_html(url_action('review_complaint'), label='Edit answers') }
+---
+attachment:
+  name: Civil complaint
+  filename: mashpee-civil-complaint
+  variable name: complaint_document
+  tagged pdf: True
+  docx template file: tribal_court_civil_complaint.docx
+---
+attachment:
+  name: How to file and serve the complaint
+  filename: mashpee-complaint-next-steps
+  variable name: complaint_steps
+  tagged pdf: True
+  docx template file: civil_complaint_next_steps.docx
+---
+code: |
+  plaintiff_caption = ", ".join([applicant_name] + [name.strip() for name in additional_names.splitlines() if name.strip()])
+  case_number = ""

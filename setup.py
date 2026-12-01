@@ -43,18 +43,18 @@ def find_package_data(where='.', package='', exclude=standard_exclude, exclude_d
                 out.setdefault(package, []).append(prefix+name)
     return out
 
-setup(name='docassemble.ComplaintMashpeeCourt',
+setup(name='docassemble.MAMashpeeWampanoagTribalCourtCivilForms',
       version='1.0',
-      description=('Complaint Mashpee Wampanoag Tribal Court'),
-      long_description='# docassemble.ComplaintMashpeeCourt\r\n\r\nComplaint Mashpee Wampanoag Tribal Court\r\n\r\n## Author\r\n\r\nIvette A Cuenod\r\nChristopher Emrich\r\nMichael Bergin\r\n',
+      description='Start a civil case in Mashpee Wampanoag Tribal Court. Tell the judge what happened and what you want. You can also ask for help with the filing fee.',
+      long_description=open('README.md', encoding='utf-8').read(),
       long_description_content_type='text/markdown',
       author='Ivette A Cuenod',
       author_email='ivettealexandra.cuenodlorenzo@su.suffolk.edu',
       license='The MIT License',
-      url='https://courtformsonline.org',
+      url='https://github.com/SuffolkLITLab/docassemble-MAMashpeeWampanoagTribalCourtCivilForms',
       packages=find_namespace_packages(),
       install_requires=['docassemble.AssemblyLine>=3.2.0'],
       zip_safe=False,
-      package_data=find_package_data(where='docassemble/ComplaintMashpeeCourt/', package='docassemble.ComplaintMashpeeCourt'),
+      package_data=find_package_data(where='docassemble/MAMashpeeWampanoagTribalCourtCivilForms/', package='docassemble.MAMashpeeWampanoagTribalCourtCivilForms'),
      )
 

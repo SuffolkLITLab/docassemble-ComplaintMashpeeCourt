@@ -1,0 +1,5 @@
+/* Keep links legible against the tinted footer in both color modes. */
+footer.dafooter a {
+  color: var(--bs-emphasis-color, currentColor);
+  text-decoration: underline;
+}

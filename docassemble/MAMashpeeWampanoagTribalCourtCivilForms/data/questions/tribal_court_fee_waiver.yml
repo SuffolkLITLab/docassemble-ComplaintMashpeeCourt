@@ -1,0 +1,101 @@
+---
+include:
+  - docassemble.AssemblyLine:assembly_line.yml
+  - fee_waiver_questions.yml
+---
+metadata:
+  title: Ask Mashpee Wampanoag Tribal Court to waive fees
+  short title: Tribal Court fee waiver
+  description: |
+    Ask Mashpee Wampanoag Tribal Court to waive fees in a new or open case. The form is called an Affidavit of Indigency.
+  can_I_use_this_form: |
+    Use this in Mashpee Wampanoag Tribal Court if you need help paying fees. It works for a new case or one you already have.
+  before_you_start: |
+    Gather names, your case number if you have one, and proof of household income.
+  when_you_are_finished: |
+    Check and print the form. Sign and date it. Give it to the Tribal Court clerk with proof of all household income.
+  original_form: https://mashpeewampanoagtribe-nsn.gov/s/AFFIDAVIT-OF-INDIGENCY.pdf
+  form_titles:
+    - Affidavit of Indigency
+  LIST_topics:
+    - CO-07-06-01-00
+    - NA-00-00-00-00
+  tags:
+    - CO-07-06-01-00
+    - NA-00-00-00-00
+  authors:
+    - Kajol Raju
+    - Christopher Emrich
+    - Michael Bergin
+  jurisdiction: NAM-US-US+MA
+  allowed_courts:
+    - Mashpee Wampanoag Tribal Court
+  languages:
+    - en
+  integrated_efiling: false
+  integrated_email_filing: false
+  maturity: testing
+  help_page_url: https://mashpeewampanoagtribe-nsn.gov/forms-and-fees
+  help_page_title: Tribal Court forms, fees, and guides
+  review_date: '2026-11-30'
+---
+reset:
+  - waiver_document
+  - fee_waiver_reading_copy
+---
+mandatory: True
+code: |
+  complaint_mode = False
+  applicant_name
+  plaintiff_caption
+  waiver_basis
+  if waiver_basis == "guidelines":
+    guideline_confirmation
+  checked_waiver
+  waiver_download
+---
+id: existing case
+question: |
+  What names are on the case papers?
+fields:
+  - People who started the case (plaintiffs): plaintiff_caption
+  - People or groups they sued (defendants): defendant_caption
+  - Case number, if you have one: case_number
+    required: False
+---
+id: check waiver
+continue button field: checked_waiver
+question: |
+  Check your private fee form
+subquestion: |
+  [Open your fee form](${ waiver_document.pdf.url_for() }) and check your reason for asking for help.
+  ${ action_button_html(url_action('review_waiver'), label='Edit answers') }
+---
+id: review waiver
+event: review_waiver
+question: |
+  Review your answers
+review:
+  - Edit: applicant_name
+    button: |
+      Your name and address · ${ applicant_name }
+  - Edit: plaintiff_caption
+    button: |
+      Your case · ${ plaintiff_caption } v. ${ defendant_caption }
+  - Edit: waiver_basis
+    button: |
+      Your reason for the request
+  - Edit: guideline_confirmation
+    show if: waiver_basis == 'guidelines'
+    button: |
+      Check the court’s income limits
+---
+id: download waiver
+event: waiver_download
+question: |
+  Print and sign your fee form
+subquestion: |
+  [Download your private fee form](${ waiver_document.pdf.url_for() }). [Read your private fee answers in Word](${ fee_waiver_reading_copy.docx.url_for() }).
+  [Download the filing steps](${ waiver_steps.pdf.url_for() }) or [read the steps in Word](${ waiver_steps.docx.url_for() }).
+  Sign and date the form. Bring it to the clerk with proof of all household income. Keep a copy. The judge decides which fees you must pay. Check your mail for the court’s reply. [Read the Tribal Court guide to filing on your own](https://mashpeewampanoagtribe-nsn.gov/s/Pro-Se-Guide.pdf).
+  ${ action_button_html(url_action('review_waiver'), label='Edit answers') }
