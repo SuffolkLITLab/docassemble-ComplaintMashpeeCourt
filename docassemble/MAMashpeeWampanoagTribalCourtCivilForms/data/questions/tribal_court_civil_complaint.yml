@@ -1,7 +1,7 @@
 ---
 include:
   - docassemble.AssemblyLine:assembly_line.yml
-  - Affidavit_body.yml
+  - fee_waiver_questions.yml
 ---
 metadata:
   title: Prepare a Mashpee Wampanoag Tribal Court civil complaint
@@ -197,15 +197,15 @@ subquestion: |
 ---
 attachment:
   name: Civil complaint
-  filename: mashpee_civil_complaint
+  filename: mashpee-civil-complaint
   variable name: complaint_document
-  docx template file: Complaint_-_Mashpee_Wampanoag_Tribal_Court.docx
+  docx template file: tribal_court_civil_complaint.docx
 ---
 attachment:
   name: How to file and serve the complaint
-  filename: mashpee_complaint_next_steps
+  filename: mashpee-complaint-next-steps
   variable name: complaint_steps
-  docx template file: complaint_mashpee_court_next_steps.docx
+  docx template file: civil_complaint_next_steps.docx
 ---
 code: |
   plaintiff_caption = ", ".join([applicant_name] + [name.strip() for name in additional_names.splitlines() if name.strip()])

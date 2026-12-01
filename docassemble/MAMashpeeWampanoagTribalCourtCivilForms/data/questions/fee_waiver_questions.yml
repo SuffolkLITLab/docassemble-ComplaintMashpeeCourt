@@ -79,9 +79,9 @@ validation code: |
 ---
 attachment:
   name: Confidential affidavit of indigency
-  filename: mashpee_fee_waiver
+  filename: mashpee-fee-waiver
   variable name: waiver_document
-  pdf template file: Affidavit_of_Indigency.pdf
+  pdf template file: fee_waiver.pdf
   fields:
     - plaintiff_caption: ${ plaintiff_caption }
     - defendant_caption: ${ defendant_caption }
@@ -103,9 +103,9 @@ attachment:
 ---
 attachment:
   name: Fee-waiver filing steps
-  filename: mashpee_fee_waiver_next_steps
+  filename: mashpee-fee-waiver-next-steps
   variable name: waiver_steps
-  docx template file: Affidavit_of_Indigency_next_steps.docx
+  docx template file: fee_waiver_next_steps.docx
 ---
 features:
   css: footer_links.css

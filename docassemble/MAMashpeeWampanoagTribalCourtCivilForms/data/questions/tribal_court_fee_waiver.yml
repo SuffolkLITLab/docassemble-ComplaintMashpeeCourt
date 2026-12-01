@@ -1,7 +1,7 @@
 ---
 include:
   - docassemble.AssemblyLine:assembly_line.yml
-  - Affidavit_body.yml
+  - fee_waiver_questions.yml
 ---
 metadata:
   title: Ask Mashpee Wampanoag Tribal Court to waive fees
