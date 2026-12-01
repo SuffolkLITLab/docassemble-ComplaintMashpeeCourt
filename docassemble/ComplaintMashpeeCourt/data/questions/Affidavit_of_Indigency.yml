@@ -7,7 +7,7 @@ metadata:
   title: Ask Mashpee Wampanoag Tribal Court to waive fees
   short title: Tribal Court fee waiver
   description: |
-    Ask the Tribal Court for help with fees. You sign a form about your income called an Affidavit of Indigency.
+    Ask Mashpee Wampanoag Tribal Court to waive fees in a new or open case. The form is called an Affidavit of Indigency.
   can_I_use_this_form: |
     Use this in Mashpee Wampanoag Tribal Court if you need help paying fees. It works for a new case or one you already have.
   before_you_start: |
@@ -15,11 +15,13 @@ metadata:
   when_you_are_finished: |
     Check and print the form. Sign and date it. Give it to the Tribal Court clerk with proof of all household income.
   original_form: https://mashpeewampanoagtribe-nsn.gov/s/AFFIDAVIT-OF-INDIGENCY.pdf
+  form_titles:
+    - Affidavit of Indigency
   LIST_topics:
-    - CO-07-06-00-00
+    - CO-07-06-01-00
     - NA-00-00-00-00
   tags:
-    - CO-07-06-00-00
+    - CO-07-06-01-00
     - NA-00-00-00-00
   authors:
     - Kajol Raju

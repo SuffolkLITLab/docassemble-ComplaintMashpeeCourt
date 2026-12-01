@@ -26,7 +26,7 @@ question: |
   Why do you need help with court fees?
 subquestion: |
   Choose one reason. Bring papers that show all the money your household gets.
-  [Read the court’s income limits](https://mashpeewampanoagtribe-nsn.gov/s/WAIVER-OF-COURT-FEES.pdf).
+  Ask the clerk for this year’s limits. The court also posts [a chart from 2010](https://mashpeewampanoagtribe-nsn.gov/s/WAIVER-OF-COURT-FEES.pdf).
 fields:
   - Reason: waiver_basis
     choices:

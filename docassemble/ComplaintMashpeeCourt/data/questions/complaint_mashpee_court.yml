@@ -7,20 +7,22 @@ metadata:
   title: Prepare a Mashpee Wampanoag Tribal Court civil complaint
   short title: Tribal Court civil complaint
   description: |
-    Tell the Tribal Court what happened and what you want the judge to do. You can ask to file for free.
+    Start a civil case in Mashpee Wampanoag Tribal Court. Tell the judge what happened and what you want. You can also ask for help with the filing fee.
   can_I_use_this_form: |
     Use this form if you plan to sue someone in Mashpee Wampanoag Tribal Court. Special rules can keep you from suing the Tribe or one of its offices. Ask a lawyer if you are unsure.
   before_you_start: |
-    Gather names, addresses, Tribal ID numbers and dates. Find the Tribal law that lets this court hear your case.
+    Gather names, addresses, and dates. Have Tribal ID numbers handy if you know them. Find the Tribal law that lets this court hear your case.
   when_you_are_finished: |
     Sign the papers and file them with the clerk. Follow the steps to get copies to each person you sue and file proof. Give income records only to the clerk.
   original_form: https://mashpeewampanoagtribe-nsn.gov/s/CIVIL-COMPLAINT-PACKET-p5w9.pdf
+  form_titles:
+    - Civil Complaint
   LIST_topics:
     - NA-00-00-00-00
-    - CO-00-00-00-00
+    - CO-07-13-00-00
   tags:
     - NA-00-00-00-00
-    - CO-00-00-00-00
+    - CO-07-13-00-00
   authors:
     - Ivette A Cuenod
     - Christopher Emrich
