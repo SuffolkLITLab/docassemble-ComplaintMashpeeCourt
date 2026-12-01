@@ -41,6 +41,7 @@ metadata:
 ---
 reset:
   - waiver_document
+  - fee_waiver_reading_copy
 ---
 mandatory: True
 code: |
@@ -94,7 +95,7 @@ event: waiver_download
 question: |
   Print and sign your fee form
 subquestion: |
-  [Download your private fee form](${ waiver_document.pdf.url_for() }).
-  [Download the filing steps](${ waiver_steps.pdf.url_for() }).
-  Sign and date the form. Bring it to the clerk with proof of all household income. Keep a copy. The judge decides which fees you must pay. Check your mail for the court’s reply.
+  [Download your private fee form](${ waiver_document.pdf.url_for() }). [Read your private fee answers in Word](${ fee_waiver_reading_copy.docx.url_for() }).
+  [Download the filing steps](${ waiver_steps.pdf.url_for() }) or [read the steps in Word](${ waiver_steps.docx.url_for() }).
+  Sign and date the form. Bring it to the clerk with proof of all household income. Keep a copy. The judge decides which fees you must pay. Check your mail for the court’s reply. [Read the Tribal Court guide to filing on your own](https://mashpeewampanoagtribe-nsn.gov/s/Pro-Se-Guide.pdf).
   ${ action_button_html(url_action('review_waiver'), label='Edit answers') }

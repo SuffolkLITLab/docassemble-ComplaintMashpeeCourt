@@ -44,6 +44,7 @@ reset:
   - complaint_document
   - complaint_steps
   - waiver_document
+  - fee_waiver_reading_copy
 ---
 mandatory: True
 code: |
@@ -131,7 +132,7 @@ id: request waiver
 question: |
   Do you want to ask the court to let you file for free?
 subquestion: |
-  Call the Tribal Court clerk at 508-477-0208, ext. 205, before you pay. The [court’s fee list and complaint packet](https://mashpeewampanoagtribe-nsn.gov/forms-and-fees) give different amounts. You can ask the judge to waive the fee.
+  Pay the fee the clerk gives you when you file, or ask the judge to waive it. If you plan to mail a payment, call 508-477-0208, ext. 205, first. Check the amount and how to pay. [See the Tribal Court’s fees](https://mashpeewampanoagtribe-nsn.gov/forms-and-fees).
   The judge decides which fees you must pay. Give your private money records only to the clerk.
 fields:
   - no label: want_waiver
@@ -185,10 +186,12 @@ question: |
 subquestion: |
   [Download the civil complaint](${ complaint_document.pdf.url_for() }).
   % if want_waiver:
-  [Download your private fee form](${ waiver_document.pdf.url_for() }).
+  [Download your private fee form](${ waiver_document.pdf.url_for() }). [Read your private fee answers in Word](${ fee_waiver_reading_copy.docx.url_for() }).
   Keep this form and proof of income apart from the copies for the people you sue.
   % endif
   [Download the filing and service steps](${ complaint_steps.pdf.url_for() }).
+
+  Word files: [Civil complaint](${ complaint_document.docx.url_for() }) · [Filing steps](${ complaint_steps.docx.url_for() }).
 
   Each person suing must sign and date the complaint. Give the signed original to the clerk. Get the summons, the paper that tells the other side about the case.
   Each person you sue must get both papers within 60 days after the clerk issues the summons. Tribal law can set a different deadline. Follow the filing steps. Whoever sends or delivers the copies must file proof with the court.
@@ -199,12 +202,14 @@ attachment:
   name: Civil complaint
   filename: mashpee-civil-complaint
   variable name: complaint_document
+  tagged pdf: True
   docx template file: tribal_court_civil_complaint.docx
 ---
 attachment:
   name: How to file and serve the complaint
   filename: mashpee-complaint-next-steps
   variable name: complaint_steps
+  tagged pdf: True
   docx template file: civil_complaint_next_steps.docx
 ---
 code: |

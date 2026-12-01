@@ -26,7 +26,7 @@ question: |
   Why do you need help with court fees?
 subquestion: |
   Choose one reason. Bring papers that show all the money your household gets.
-  If you want to use the income limit, call the Tribal Court clerk at 508-477-0208, ext. 205. Ask for this year’s limit. The chart on the court website is dated 2010.
+  Use the income limit only if you have the court’s chart for this year. If you do not have it, you can still list your pay or select a benefit you get.
 fields:
   - Reason: waiver_basis
     choices:
@@ -105,7 +105,17 @@ attachment:
   name: Fee-waiver filing steps
   filename: mashpee-fee-waiver-next-steps
   variable name: waiver_steps
+  tagged pdf: True
   docx template file: fee_waiver_next_steps.docx
 ---
 features:
   css: footer_links.css
+
+---
+attachment:
+  name: Private fee waiver reading copy
+  filename: fee-waiver-reading-copy
+  variable name: fee_waiver_reading_copy
+  docx template file: fee_waiver_reading_copy.docx
+  valid formats:
+    - docx
