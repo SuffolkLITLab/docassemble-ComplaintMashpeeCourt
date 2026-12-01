@@ -106,3 +106,6 @@ attachment:
   filename: mashpee_fee_waiver_next_steps
   variable name: waiver_steps
   docx template file: Affidavit_of_Indigency_next_steps.docx
+---
+features:
+  css: footer_links.css
