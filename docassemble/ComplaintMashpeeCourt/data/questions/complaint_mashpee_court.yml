@@ -131,8 +131,7 @@ id: request waiver
 question: |
   Do you want to ask the court to let you file for free?
 subquestion: |
-  The [court fee list](https://mashpeewampanoagtribe-nsn.gov/forms-and-fees) lists $100 for a civil complaint.
-  The court’s packet says $65. Call the clerk at 508-477-0208, ext. 205, before you pay.
+  Call the Tribal Court clerk at 508-477-0208, ext. 205, before you pay. The [court’s fee list and complaint packet](https://mashpeewampanoagtribe-nsn.gov/forms-and-fees) give different amounts. You can ask the judge to waive the fee.
   The judge decides which fees you must pay. Give your private money records only to the clerk.
 fields:
   - no label: want_waiver
